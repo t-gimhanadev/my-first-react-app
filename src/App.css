@@ -1,38 +1,105 @@
-.App {
+/* VARIABLES: Easy to change colors later */
+:root {
+  --primary-color: #2563eb; /* Modern vivid blue */
+  --primary-hover: #1d4ed8; /* Darker blue for hover */
+  --bg-color: #f3f4f6; /* Light cool grey */
+  --card-bg: #ffffff; /* Pure white */
+  --text-dark: #1f2937; /* Almost black */
+  --text-light: #6b7280; /* Grey for subtitles */
+  --border-color: #e5e7eb; /* Subtle border */
+  --focus-ring: rgba(37, 99, 235, 0.2); /* Glow effect */
+}
+
+/* 1. Page Layout - Perfectly Centered */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+/* 2. The Card - Simple & Clean */
+.login-box {
+  background-color: var(--card-bg);
+  width: 100%;
+  max-width: 400px;
+  padding: 48px;
+  border-radius: 12px;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. Typography */
+.login-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.login-header p {
+  margin-top: 8px;
+  margin-bottom: 32px;
+  font-size: 14px;
+  color: var(--text-light);
+  text-align: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* 4. Form Layout */
+.input-group {
+  margin-bottom: 20px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  flex-direction: column; /* Stacks label on top of input */
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.input-group input {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 16px; /* Prevents zoom on mobile */
+  outline: none;
+  transition: all 0.2s ease-in-out;
+  color: var(--text-dark);
+}
+
+/* UX Interaction: Focus State */
+.input-group input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+/* 5. The Button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary-color);
   color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 10px;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.login-btn:hover {
+  background-color: var(--primary-hover);
 }
